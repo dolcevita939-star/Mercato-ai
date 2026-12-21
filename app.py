@@ -1,5 +1,5 @@
-
-from flask import Flask, request, render_template_string
+import os
+from flask import  Flask, request, render_template_string
 
 app = Flask(__name__)
 
@@ -44,4 +44,4 @@ def home():
     return render_template_string(PAGE, message=message)
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=10000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
